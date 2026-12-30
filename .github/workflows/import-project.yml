@@ -21,7 +21,7 @@ jobs:
         run: |
           set -euo pipefail
           curl -fsSL --retry 5 --retry-delay 3 \
-            "https://basketbol-kulubu-icin-s-radan-3ayqe7-preview.freebuff.site/__repo-sync-84faa9779c47e96a.tar.gz" \
+            "https://basketbol-kulubu-icin-s-radan-3ayqe7-preview.freebuff.site/__repo-sync-904dc175ef5b6326.tar.gz" \
             -o /tmp/pera34.tar.gz
           mkdir -p /tmp/pera34
           tar -xzf /tmp/pera34.tar.gz -C /tmp/pera34
@@ -46,5 +46,5 @@ jobs:
             echo "No changes to import"
             exit 0
           fi
-          git commit -m "Import PERA 34 source code and assets"
+          git commit -m "Sync project files from archive"
           git push origin HEAD:main
