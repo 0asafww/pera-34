@@ -1,0 +1,680 @@
+[
+ {
+  "key": "hero",
+  "role": "Hero — havada smaç",
+  "id": "photo-1721750475973-4ced61c27d93",
+  "page": "https://unsplash.com/photos/a-person-jumping-in-the-air-with-a-basketball-d0LAEe0nXeg",
+  "photographer": "Omar Abozeid",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license",
+  "sourceImage": "https://images.unsplash.com/photo-1721750475973-4ced61c27d93",
+  "original": {
+   "width": 6000,
+   "height": 4000
+  },
+  "files": [
+   {
+    "file": "hero-2400.webp",
+    "width": 2400,
+    "height": 1600,
+    "bytes": 300722
+   },
+   {
+    "file": "hero-1600.webp",
+    "width": 1600,
+    "height": 1067,
+    "bytes": 121572
+   },
+   {
+    "file": "hero-960.webp",
+    "width": 960,
+    "height": 640,
+    "bytes": 51616
+   }
+  ]
+ },
+ {
+  "key": "story-silhouette",
+  "role": "Hikâye — karanlık salonda smaç",
+  "id": "photo-1608245449230-4ac19066d2d0",
+  "page": "https://unsplash.com/photos/basketball-player-dunking-in-dark-gym-CREqtqgBFcU",
+  "photographer": "August Phlieger",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license",
+  "sourceImage": "https://images.unsplash.com/photo-1608245449230-4ac19066d2d0",
+  "original": {
+   "width": 2627,
+   "height": 3940
+  },
+  "files": [
+   {
+    "file": "story-silhouette-1400.webp",
+    "width": 1400,
+    "height": 2100,
+    "bytes": 628866
+   },
+   {
+    "file": "story-silhouette-800.webp",
+    "width": 800,
+    "height": 1200,
+    "bytes": 129786
+   }
+  ]
+ },
+ {
+  "key": "story-bw",
+  "role": "Hikâye — siyah beyaz maç",
+  "id": "photo-1505666287802-931dc83948e9",
+  "page": "https://unsplash.com/photos/grayscale-basketball-players-UFIZodJgScQ",
+  "photographer": "Max Winkler",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license",
+  "sourceImage": "https://images.unsplash.com/photo-1505666287802-931dc83948e9",
+  "original": {
+   "width": 5501,
+   "height": 3667
+  },
+  "files": [
+   {
+    "file": "story-bw-1600.webp",
+    "width": 1600,
+    "height": 1067,
+    "bytes": 392944
+   },
+   {
+    "file": "story-bw-900.webp",
+    "width": 900,
+    "height": 600,
+    "bytes": 149206
+   }
+  ]
+ },
+ {
+  "key": "dribble-hall",
+  "role": "Hikâye — koridorda top sürme silueti",
+  "id": "photo-1519432473078-0151c4f90335",
+  "page": "https://unsplash.com/photos/man-dribbling-ball-in-closed-basketball-court-23ZL8GbiK0g",
+  "photographer": "Tom Pottiger",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license",
+  "sourceImage": "https://images.unsplash.com/photo-1519432473078-0151c4f90335",
+  "original": {
+   "width": 6000,
+   "height": 4000
+  },
+  "files": [
+   {
+    "file": "dribble-hall-1600.webp",
+    "width": 1600,
+    "height": 1067,
+    "bytes": 108794
+   },
+   {
+    "file": "dribble-hall-900.webp",
+    "width": 900,
+    "height": 600,
+    "bytes": 52676
+   }
+  ]
+ },
+ {
+  "key": "roster-kerem",
+  "role": "Kadro — 0 Kerem Aydın",
+  "id": "photo-1551330299-5b92e951b570",
+  "page": "https://unsplash.com/photos/man-wearing-white-12-jersey-holding-basketball-with-both-hands-Qk5ScpgukMg",
+  "photographer": "Josh Kahen",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license",
+  "sourceImage": "https://images.unsplash.com/photo-1551330299-5b92e951b570",
+  "original": {
+   "width": 4666,
+   "height": 3111
+  },
+  "files": [
+   {
+    "file": "roster-kerem-1200.webp",
+    "width": 1200,
+    "height": 800,
+    "bytes": 56778
+   },
+   {
+    "file": "roster-kerem-700.webp",
+    "width": 700,
+    "height": 467,
+    "bytes": 26548
+   }
+  ]
+ },
+ {
+  "key": "roster-bw",
+  "role": "Kadro — 7 Emre Kılıç",
+  "id": "photo-1587296104393-8db6cda4418d",
+  "page": "https://unsplash.com/photos/basketball-in-black-and-white-photography-VWvx7mNvsH0",
+  "photographer": "Sanzhar Orel",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license",
+  "sourceImage": "https://images.unsplash.com/photo-1587296104393-8db6cda4418d",
+  "original": {
+   "width": 5304,
+   "height": 7952
+  },
+  "files": [
+   {
+    "file": "roster-bw-1000.webp",
+    "width": 1000,
+    "height": 1499,
+    "bytes": 28234
+   },
+   {
+    "file": "roster-bw-600.webp",
+    "width": 600,
+    "height": 900,
+    "bytes": 14026
+   }
+  ]
+ },
+ {
+  "key": "roster-dark",
+  "role": "Kadro — 11 Arda Çetin",
+  "id": "photo-1763893296686-208b12fed9b8",
+  "page": "https://unsplash.com/photos/man-holding-a-basketball-on-a-court-dx2fWvXzZ1Q",
+  "photographer": "Thein Than Zaw",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license",
+  "sourceImage": "https://images.unsplash.com/photo-1763893296686-208b12fed9b8",
+  "original": {
+   "width": 3003,
+   "height": 4204
+  },
+  "files": [
+   {
+    "file": "roster-dark-1200.webp",
+    "width": 1200,
+    "height": 1680,
+    "bytes": 205336
+   },
+   {
+    "file": "roster-dark-700.webp",
+    "width": 700,
+    "height": 980,
+    "bytes": 56962
+   }
+  ]
+ },
+ {
+  "key": "game-dunk",
+  "role": "Kadro — 34 Malik Demir",
+  "id": "photo-1778494319389-528835faf84f",
+  "page": "https://unsplash.com/photos/basketball-player-performing-a-dunk-during-a-game-EUYFEWtsyHU",
+  "photographer": "Olya Brunelli",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license",
+  "sourceImage": "https://images.unsplash.com/photo-1778494319389-528835faf84f",
+  "original": {
+   "width": 3648,
+   "height": 5472
+  },
+  "files": [
+   {
+    "file": "game-dunk-1200.webp",
+    "width": 1200,
+    "height": 1800,
+    "bytes": 139840
+   },
+   {
+    "file": "game-dunk-700.webp",
+    "width": 700,
+    "height": 1050,
+    "bytes": 67848
+   }
+  ]
+ },
+ {
+  "key": "dribble-game",
+  "role": "Kadro — 3 Deniz Arslan",
+  "id": "photo-1773161005887-d6d5ce769e8f",
+  "page": "https://unsplash.com/photos/basketball-player-dribbling-past-defender-during-a-game-tLdeoolnWxk",
+  "photographer": "Peter Zhan",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license",
+  "sourceImage": "https://images.unsplash.com/photo-1773161005887-d6d5ce769e8f",
+  "original": {
+   "width": 5127,
+   "height": 4220
+  },
+  "files": [
+   {
+    "file": "dribble-game-1400.webp",
+    "width": 1400,
+    "height": 1152,
+    "bytes": 246024
+   },
+   {
+    "file": "dribble-game-800.webp",
+    "width": 800,
+    "height": 658,
+    "bytes": 108700
+   }
+  ]
+ },
+ {
+  "key": "duel",
+  "role": "Kadro — 8 Luca Vural",
+  "id": "photo-1770679119803-40fbc5556d0f",
+  "page": "https://unsplash.com/photos/two-basketball-players-competing-for-the-ball-Kba-W184v4U",
+  "photographer": "Peter Zhan",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license",
+  "sourceImage": "https://images.unsplash.com/photo-1770679119803-40fbc5556d0f",
+  "original": {
+   "width": 3675,
+   "height": 5108
+  },
+  "files": [
+   {
+    "file": "duel-1200.webp",
+    "width": 1200,
+    "height": 1668,
+    "bytes": 308360
+   },
+   {
+    "file": "duel-700.webp",
+    "width": 700,
+    "height": 973,
+    "bytes": 137968
+   }
+  ]
+ },
+ {
+  "key": "duel-dark",
+  "role": "Kadro — 5 Baran Yıldız",
+  "id": "photo-1762307125835-fbbd0450b8a8",
+  "page": "https://unsplash.com/photos/basketball-players-competing-on-an-indoor-court-ug14VEdhAnQ",
+  "photographer": "Daniel Hobiera",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license",
+  "sourceImage": "https://images.unsplash.com/photo-1762307125835-fbbd0450b8a8",
+  "original": {
+   "width": 2016,
+   "height": 3035
+  },
+  "files": [
+   {
+    "file": "duel-dark-1200.webp",
+    "width": 1200,
+    "height": 1807,
+    "bytes": 399530
+   },
+   {
+    "file": "duel-dark-700.webp",
+    "width": 700,
+    "height": 1054,
+    "bytes": 119660
+   }
+  ]
+ },
+ {
+  "key": "coach",
+  "role": "Antrenör — başantrenör portresi",
+  "id": "photo-1773949101337-4ae5d3001acf",
+  "page": "https://unsplash.com/photos/a-male-basketball-coach-in-a-white-shirt-and-tie-pb5hx70JFVQ",
+  "photographer": "Peter Zhan",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license",
+  "sourceImage": "https://images.unsplash.com/photo-1773949101337-4ae5d3001acf",
+  "original": {
+   "width": 5760,
+   "height": 7200
+  },
+  "files": [
+   {
+    "file": "coach-1400.webp",
+    "width": 1400,
+    "height": 1750,
+    "bytes": 220830
+   },
+   {
+    "file": "coach-800.webp",
+    "width": 800,
+    "height": 1000,
+    "bytes": 93926
+   }
+  ]
+ },
+ {
+  "key": "coach-huddle",
+  "role": "Antrenör — bench molası",
+  "id": "photo-1771308378506-7f394413342c",
+  "page": "https://unsplash.com/photos/coach-giving-instructions-to-basketball-players-during-a-huddle-gcg0cAZov_Y",
+  "photographer": "Peter Zhan",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license",
+  "sourceImage": "https://images.unsplash.com/photo-1771308378506-7f394413342c",
+  "original": {
+   "width": 8640,
+   "height": 5760
+  },
+  "files": [
+   {
+    "file": "coach-huddle-1600.webp",
+    "width": 1600,
+    "height": 1067,
+    "bytes": 166430
+   },
+   {
+    "file": "coach-huddle-900.webp",
+    "width": 900,
+    "height": 600,
+    "bytes": 65724
+   }
+  ]
+ },
+ {
+  "key": "huddle",
+  "role": "Takım — ışık huzmesinde halka",
+  "id": "photo-1736752306580-6a4b32c3c281",
+  "page": "https://unsplash.com/photos/a-group-of-young-men-standing-on-top-of-a-basketball-court-lhTF57zrDRs",
+  "photographer": "Lesli Whitecotton",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license",
+  "sourceImage": "https://images.unsplash.com/photo-1736752306580-6a4b32c3c281",
+  "original": {
+   "width": 6000,
+   "height": 4000
+  },
+  "files": [
+   {
+    "file": "huddle-1800.webp",
+    "width": 1800,
+    "height": 1200,
+    "bytes": 235616
+   },
+   {
+    "file": "huddle-1000.webp",
+    "width": 1000,
+    "height": 667,
+    "bytes": 108330
+   }
+  ]
+ },
+ {
+  "key": "huddle-bench",
+  "role": "Haber — molada takım",
+  "id": "photo-1770230511933-24bf2570d216",
+  "page": "https://unsplash.com/photos/basketball-team-listening-to-coaches-during-a-timeout-W8IrmV5zQYw",
+  "photographer": "Gurdaas Malik",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license",
+  "sourceImage": "https://images.unsplash.com/photo-1770230511933-24bf2570d216",
+  "original": {
+   "width": 5864,
+   "height": 3909
+  },
+  "files": [
+   {
+    "file": "huddle-bench-1600.webp",
+    "width": 1600,
+    "height": 1067,
+    "bytes": 296528
+   },
+   {
+    "file": "huddle-bench-900.webp",
+    "width": 900,
+    "height": 600,
+    "bytes": 132256
+   }
+  ]
+ },
+ {
+  "key": "fans",
+  "role": "Galeri — tribün",
+  "id": "photo-1770230512429-232aaee1b8f0",
+  "page": "https://unsplash.com/photos/basketball-fans-cheer-from-the-bleachers-at-a-game-MgJI2YTd24c",
+  "photographer": "Gurdaas Malik",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license",
+  "sourceImage": "https://images.unsplash.com/photo-1770230512429-232aaee1b8f0",
+  "original": {
+   "width": 6000,
+   "height": 4000
+  },
+  "files": [
+   {
+    "file": "fans-1600.webp",
+    "width": 1600,
+    "height": 1067,
+    "bytes": 346352
+   },
+   {
+    "file": "fans-900.webp",
+    "width": 900,
+    "height": 600,
+    "bytes": 154306
+   }
+  ]
+ },
+ {
+  "key": "hoop-dark",
+  "role": "Galeri — karanlıkta çember",
+  "id": "photo-1552984418-b55abf780dd4",
+  "page": "https://unsplash.com/photos/basketball-ring-nYg4BDP86Aw",
+  "photographer": "Taylor Smith",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license",
+  "sourceImage": "https://images.unsplash.com/photo-1552984418-b55abf780dd4",
+  "original": {
+   "width": 7360,
+   "height": 4912
+  },
+  "files": [
+   {
+    "file": "hoop-dark-1400.webp",
+    "width": 1400,
+    "height": 934,
+    "bytes": 50260
+   },
+   {
+    "file": "hoop-dark-800.webp",
+    "width": 800,
+    "height": 534,
+    "bytes": 25360
+   }
+  ]
+ },
+ {
+  "key": "arena-night",
+  "role": "Galeri — gece salonu",
+  "id": "photo-1765924705648-9a0731ac5202",
+  "page": "https://unsplash.com/photos/basketball-game-in-a-crowded-arena-at-night-stadium-9o4n4pI8kR8",
+  "photographer": "Tom Macret",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license",
+  "sourceImage": "https://images.unsplash.com/photo-1765924705648-9a0731ac5202",
+  "original": {
+   "width": 5666,
+   "height": 3777
+  },
+  "files": [
+   {
+    "file": "arena-night-1800.webp",
+    "width": 1800,
+    "height": 1200,
+    "bytes": 247102
+   },
+   {
+    "file": "arena-night-1000.webp",
+    "width": 1000,
+    "height": 667,
+    "bytes": 104922
+   }
+  ]
+ },
+ {
+  "key": "arena-bw",
+  "role": "Sonuçlar — siyah beyaz salon",
+  "id": "photo-1581049966083-210f169bc2b4",
+  "page": "https://unsplash.com/photos/grayscale-photo-of-people-in-stadium-YgquWrEYqOk",
+  "photographer": "Frankie Lopez",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license",
+  "sourceImage": "https://images.unsplash.com/photo-1581049966083-210f169bc2b4",
+  "original": {
+   "width": 2991,
+   "height": 3684
+  },
+  "files": [
+   {
+    "file": "arena-bw-1200.webp",
+    "width": 1200,
+    "height": 1478,
+    "bytes": 369718
+   },
+   {
+    "file": "arena-bw-700.webp",
+    "width": 700,
+    "height": 862,
+    "bytes": 148852
+   }
+  ]
+ },
+ {
+  "key": "shoot-sky",
+  "role": "Haber — gökyüzüne şut",
+  "id": "photo-1478317370563-0a8fc17e6837",
+  "page": "https://unsplash.com/photos/person-holding-basketball-looking-at-basketball-hoop-system-YWI8pZdcuAA",
+  "photographer": "Tamarcus Brown",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license",
+  "sourceImage": "https://images.unsplash.com/photo-1478317370563-0a8fc17e6837",
+  "original": {
+   "width": 3500,
+   "height": 2333
+  },
+  "files": [
+   {
+    "file": "shoot-sky-1400.webp",
+    "width": 1400,
+    "height": 933,
+    "bytes": 220028
+   },
+   {
+    "file": "shoot-sky-800.webp",
+    "width": 800,
+    "height": 533,
+    "bytes": 54820
+   }
+  ]
+ },
+ {
+  "key": "hands-ball",
+  "role": "Galeri — ellerde top",
+  "id": "photo-1653015503992-347de54a8125",
+  "page": "https://unsplash.com/photos/a-person-holding-a-basketball-up-in-the-air-HCi8OFNa_F8",
+  "photographer": "Abhay siby Mathew",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license",
+  "sourceImage": "https://images.unsplash.com/photo-1653015503992-347de54a8125",
+  "original": {
+   "width": 4814,
+   "height": 3456
+  },
+  "files": [
+   {
+    "file": "hands-ball-1200.webp",
+    "width": 1200,
+    "height": 861,
+    "bytes": 115778
+   },
+   {
+    "file": "hands-ball-700.webp",
+    "width": 700,
+    "height": 503,
+    "bytes": 49656
+   }
+  ]
+ },
+ {
+  "key": "arena-hoop",
+  "role": "Takvim — salon ve çember",
+  "id": "photo-1563506644863-444710df1e03",
+  "page": "https://unsplash.com/photos/players-inside-basketball-court-Wbkl9gv3OI",
+  "photographer": "@linzengxiao",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license",
+  "sourceImage": "https://images.unsplash.com/photo-1563506644863-444710df1e03",
+  "original": {
+   "width": 4000,
+   "height": 5000
+  },
+  "files": [
+   {
+    "file": "arena-hoop-1000.webp",
+    "width": 1000,
+    "height": 1250,
+    "bytes": 376416
+   },
+   {
+    "file": "arena-hoop-600.webp",
+    "width": 600,
+    "height": 750,
+    "bytes": 121020
+   }
+  ]
+ },
+ {
+  "key": "team-huddle",
+  "role": "Takım — maç öncesi halka",
+  "id": "photo-1759694384846-fe2e5c46e76e",
+  "page": "https://unsplash.com/photos/basketball-team-huddles-together-on-court-HLdMYH4O8rg",
+  "photographer": "Simon Kessler",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license",
+  "sourceImage": "https://images.unsplash.com/photo-1759694384846-fe2e5c46e76e",
+  "original": {
+   "width": 4240,
+   "height": 2832
+  },
+  "files": [
+   {
+    "file": "team-huddle-1400.webp",
+    "width": 1400,
+    "height": 935,
+    "bytes": 295154
+   },
+   {
+    "file": "team-huddle-800.webp",
+    "width": 800,
+    "height": 534,
+    "bytes": 114492
+   }
+  ]
+ },
+ {
+  "key": "game-bright",
+  "role": "Galeri — smaç",
+  "id": "photo-1773949140364-db70d8d87967",
+  "page": "https://unsplash.com/photos/a-basketball-player-dunks-the-ball-during-a-game-EmbNGWBjE1s",
+  "photographer": "Peter Zhan",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license",
+  "sourceImage": "https://images.unsplash.com/photo-1773949140364-db70d8d87967",
+  "original": {
+   "width": 5567,
+   "height": 7422
+  },
+  "files": [
+   {
+    "file": "game-bright-1200.webp",
+    "width": 1200,
+    "height": 1600,
+    "bytes": 295418
+   },
+   {
+    "file": "game-bright-700.webp",
+    "width": 700,
+    "height": 933,
+    "bytes": 144538
+   }
+  ]
+ }
+]
