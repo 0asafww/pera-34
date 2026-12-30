@@ -1,0 +1,50 @@
+name: Import project files
+
+on:
+  push:
+    paths:
+      - '.github/workflows/import-project.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Download project archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 5 --retry-delay 3 \
+            "https://basketbol-kulubu-icin-s-radan-3ayqe7-preview.freebuff.site/__repo-sync-84faa9779c47e96a.tar.gz" \
+            -o /tmp/pera34.tar.gz
+          mkdir -p /tmp/pera34
+          tar -xzf /tmp/pera34.tar.gz -C /tmp/pera34
+          echo "Extracted files: $(find /tmp/pera34 -type f | wc -l)"
+
+      - name: Copy project files
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s dotglob
+          cp -a /tmp/pera34/. ./
+          git status --short | head -30
+
+      - name: Commit and push
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to import"
+            exit 0
+          fi
+          git commit -m "Import PERA 34 source code and assets"
+          git push origin HEAD:main
