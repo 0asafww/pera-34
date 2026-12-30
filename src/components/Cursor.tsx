@@ -92,12 +92,28 @@ export default function Cursor() {
       gsap.to([dot.current, ring.current], { autoAlpha: 0, duration: 0.2, overwrite: 'auto' });
     };
 
+    const onDown = () => gsap.to(ring.current, { scale: 0.72, duration: 0.18, ease: 'power2.out' });
+    const onUp = () => gsap.to(ring.current, { scale: 1, duration: 0.35, ease: 'power3.out' });
+    const onOverText = (event: PointerEvent) => {
+      const target = event.target as Element | null;
+      const isText = Boolean(target?.closest?.('p, h1, h2, h3, blockquote, li, .roster__bio, .article-modal__body'));
+      const hoveringControl = Boolean(target?.closest?.('a, button, [role="button"], [data-cursor]'));
+      root.classList.toggle('cursor-text', isText && !hoveringControl);
+    };
+
     window.addEventListener('pointermove', onMove, { passive: true });
+    window.addEventListener('pointermove', onOverText, { passive: true });
+    window.addEventListener('pointerdown', onDown, { passive: true });
+    window.addEventListener('pointerup', onUp, { passive: true });
     document.documentElement.addEventListener('pointerleave', onLeave);
 
     return () => {
       window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointermove', onOverText);
+      window.removeEventListener('pointerdown', onDown);
+      window.removeEventListener('pointerup', onUp);
       document.documentElement.removeEventListener('pointerleave', onLeave);
+      root.classList.remove('cursor-text');
       root.classList.remove('has-cursor');
       gsap.killTweensOf([dot.current, ring.current, label.current]);
     };

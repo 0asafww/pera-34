@@ -14,16 +14,17 @@ const NEWS_ALTS: Record<string, string> = {
 export default function News({ onOpenArticle }: Props) {
   return (
     <section id="haberler" className="news section-bone" aria-labelledby="news-title">
+      <div className="scene-wipe scene-wipe--ink" data-wipe aria-hidden="true" />
       <header className="news__head">
         <span className="sec-label sec-label--dark" data-reveal>
           <i>06</i> Haberler
         </span>
         <div className="news__masthead">
-          <h2 id="news-title" data-reveal>
+          <h2 id="news-title" data-reveal data-kinetic>
             Saha <em>dışı</em>
           </h2>
           <p data-reveal>
-            Ropa, topluluk, akademi. Pera 34’ün sahadan taşan hikâyeleri.
+            Röportaj, topluluk, akademi. Pera 34’ün sahadan taşan hikâyeleri.
           </p>
         </div>
       </header>
@@ -33,6 +34,7 @@ export default function News({ onOpenArticle }: Props) {
           <button
             type="button"
             className="news__feature-media"
+            data-mask
             onClick={() => onOpenArticle(FEATURED_NEWS)}
             aria-label={`Haberi oku: ${FEATURED_NEWS.title}`}
             data-cursor="OKU"
@@ -71,6 +73,7 @@ export default function News({ onOpenArticle }: Props) {
               <button
                 type="button"
                 className="news__item-media"
+                data-mask
                 onClick={() => onOpenArticle(item)}
                 aria-label={`Haberi oku: ${item.title}`}
                 data-cursor="OKU"

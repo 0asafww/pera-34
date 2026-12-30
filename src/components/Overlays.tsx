@@ -1,6 +1,7 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type MutableRefObject, type PointerEvent as ReactPointerEvent } from 'react';
 import { GALLERY, IMG_WIDTHS, imgProps } from '../data';
 import type { NewsItem } from '../data';
+import { useFocusTrap } from '../lib/useFocusTrap';
 
 type LightboxProps = {
   index: number | null;
@@ -10,21 +11,18 @@ type LightboxProps = {
 };
 
 export function Lightbox({ index, onClose, onPrev, onNext }: LightboxProps) {
+  const rootRef = useRef<HTMLDivElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
+  const touchStart = useRef<number | null>(null);
+  const active = index !== null;
 
-  useEffect(() => {
-    if (index === null) return;
+  // Focus trap, Escape, Tab cycling and focus restore.
+  useFocusTrap(active, rootRef, closeBtn, onClose);
 
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
-      if (event.key === 'ArrowLeft') onPrev();
-      if (event.key === 'ArrowRight') onNext();
-    };
-
-    document.addEventListener('keydown', onKeyDown);
-    closeBtn.current?.focus();
-    return () => document.removeEventListener('keydown', onKeyDown);
-  }, [index, onClose, onPrev, onNext]);
+  // Arrow keys (prev / next) while the lightbox is open.
+  const handlers = useRef({ onPrev, onNext });
+  handlers.current = { onPrev, onNext };
+  useArrowKeys(active, handlers);
 
   if (index === null) return null;
   const item = GALLERY[index];
@@ -32,17 +30,33 @@ export function Lightbox({ index, onClose, onPrev, onNext }: LightboxProps) {
 
   const largest = IMG_WIDTHS[item.key][IMG_WIDTHS[item.key].length - 1];
 
+  const onPointerDown = (event: ReactPointerEvent) => {
+    if (event.pointerType === 'mouse') return;
+    touchStart.current = event.clientX;
+  };
+  const onPointerUp = (event: ReactPointerEvent) => {
+    if (touchStart.current === null) return;
+    const delta = event.clientX - touchStart.current;
+    touchStart.current = null;
+    if (Math.abs(delta) < 48) return;
+    if (delta < 0) onNext();
+    else onPrev();
+  };
+
   return (
     <div
       className="lightbox"
+      ref={rootRef}
       role="dialog"
       aria-modal="true"
       aria-label={`Fotoğraf görüntüleyici: ${item.title}`}
       onClick={onClose}
+      onPointerDown={onPointerDown}
+      onPointerUp={onPointerUp}
       data-lenis-prevent
     >
       <div className="lightbox__bar">
-        <span>
+        <span aria-live="polite">
           {String(index + 1).padStart(2, '0')} / {String(GALLERY.length).padStart(2, '0')} — {item.title}
         </span>
         <button ref={closeBtn} type="button" className="lightbox__close" onClick={onClose}>
@@ -67,6 +81,12 @@ export function Lightbox({ index, onClose, onPrev, onNext }: LightboxProps) {
         <figcaption>
           <span>{item.title}</span>
           <span>{item.meta}</span>
+          <span className="lightbox__credit">
+            Fotoğraf: {item.photographer} ·{' '}
+            <a href={item.source} target="_blank" rel="noreferrer">
+              Unsplash kaynağı ↗
+            </a>
+          </span>
         </figcaption>
       </figure>
 
@@ -85,35 +105,44 @@ export function Lightbox({ index, onClose, onPrev, onNext }: LightboxProps) {
   );
 }
 
+
+function useArrowKeys(
+  active: boolean,
+  handlers: MutableRefObject<{ onPrev: () => void; onNext: () => void }>,
+) {
+  useEffect(() => {
+    if (!active) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        handlers.current.onPrev();
+      }
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        handlers.current.onNext();
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [active, handlers]);
+}
+
 type ArticleProps = {
   item: NewsItem | null;
   onClose: () => void;
 };
 
-const ARTICLE_ALTS: Record<string, string> = {
-  n1: 'Bench molasında antrenörü dinleyen Pera 34 oyuncuları',
-  n2: 'Gökyüzüne doğru topu bırakan bir basketbolcu',
-  n3: 'Haliç Arena’da maç öncesi takım halkası',
-};
-
 export function ArticleModal({ item, onClose }: ArticleProps) {
+  const rootRef = useRef<HTMLDivElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    if (!item) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
-    };
-    document.addEventListener('keydown', onKeyDown);
-    closeBtn.current?.focus();
-    return () => document.removeEventListener('keydown', onKeyDown);
-  }, [item, onClose]);
+  useFocusTrap(Boolean(item), rootRef, closeBtn, onClose);
 
   if (!item) return null;
 
   return (
     <div
       className="article-modal"
+      ref={rootRef}
       role="dialog"
       aria-modal="true"
       aria-labelledby="article-title"
@@ -131,7 +160,7 @@ export function ArticleModal({ item, onClose }: ArticleProps) {
         <div className="article-modal__media">
           <img
             {...imgProps(item.img, '(min-width: 900px) 60vw, 100vw')}
-            alt={ARTICLE_ALTS[item.id] ?? item.title}
+            alt={`${item.title} haberi görseli`}
             decoding="async"
           />
         </div>
@@ -146,7 +175,7 @@ export function ArticleModal({ item, onClose }: ArticleProps) {
           <p className="article-modal__lead">{item.excerpt}</p>
         </div>
 
-        <div className="article-modal__body">
+        <div className="article-modal__body" tabIndex={0} aria-label="Haber metni">
           {item.body.map((paragraph) => (
             <p key={paragraph.slice(0, 32)}>{paragraph}</p>
           ))}

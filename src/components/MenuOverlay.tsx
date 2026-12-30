@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
+import { CLUB } from '../config';
 import { IMG_WIDTHS, SECTIONS, imgUrl } from '../data';
 
 type Props = {
@@ -165,8 +166,12 @@ export default function MenuOverlay({ open, onClose, onNavigate, activeId }: Pro
       </div>
 
       <div className="menu__foot">
-        <a href="mailto:bilet@pera34.example">bilet@pera34.example</a>
-        <span>Haliç Arena — Beyoğlu / İstanbul</span>
+        {CLUB.contact.general ? (
+          <a href={`mailto:${CLUB.contact.general}`}>{CLUB.contact.general}</a>
+        ) : (
+          <span className="menu__demo">Demo modu — iletişim bilgisi eklenmedi</span>
+        )}
+        <span>{CLUB.arena.name} — {CLUB.district} / {CLUB.city}</span>
         <span>Est. 1968</span>
       </div>
     </div>

@@ -2,10 +2,11 @@ import { STAFF, imgProps } from '../data';
 
 export default function Coaches() {
   return (
-    <section id="krampon" className="coaches section-bone" aria-labelledby="coaches-title">
+    <section id="bench" className="coaches section-bone" aria-labelledby="coaches-title">
+      <div className="scene-wipe scene-wipe--ink" data-wipe aria-hidden="true" />
       <header className="coaches__head">
         <span className="sec-label sec-label--dark" data-reveal>
-          <i>03</i> Krampon
+          <i>03</i> Bench
         </span>
         <p className="coaches__meta" data-reveal>
           Bench / Teknik ekip / 2026-27
@@ -14,7 +15,7 @@ export default function Coaches() {
 
       <div className="coaches__grid">
         <figure className="coaches__portrait" data-reveal>
-          <div className="coaches__portrait-frame">
+          <div className="coaches__portrait-frame" data-mask>
             <img
               {...imgProps('coach', '(min-width: 1024px) 38vw, 92vw')}
               alt="Başantrenör Cemal Erdem’in maç kenarında takımını yönetirken çekilmiş portresi"
@@ -44,7 +45,7 @@ export default function Coaches() {
         </figure>
 
         <div className="coaches__copy">
-          <h2 id="coaches-title" className="coaches__title" data-reveal>
+          <h2 id="coaches-title" className="coaches__title" data-reveal data-kinetic>
             Savunma bir istek değil, <em>bir alışkanlıktır.</em>
           </h2>
 
@@ -81,7 +82,7 @@ export default function Coaches() {
       <div className="coaches__staff">
         <div className="coaches__staff-head" data-reveal>
           <span>Teknik ekip</span>
-          <span>06 kişi / tek bench</span>
+          <span>{String(STAFF.length).padStart(2, '0')} kişi / tek bench</span>
         </div>
         {STAFF.map((member, index) => (
           <div className="staff-row" key={member.name} data-reveal>

@@ -9,6 +9,7 @@ import '@fontsource/instrument-serif/400.css';
 import '@fontsource/instrument-serif/400-italic.css';
 import '@fontsource-variable/space-grotesk';
 import './styles.css';
+import './upgrade.css';
 import App from './App';
 
 createRoot(document.getElementById('root')!).render(

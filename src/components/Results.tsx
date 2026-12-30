@@ -6,7 +6,8 @@ export default function Results() {
 
   return (
     <section id="sonuclar" className="results section-dark" aria-labelledby="results-title">
-      <div className="results__bg" aria-hidden="true">
+      <div className="scene-wipe scene-wipe--lime" data-wipe aria-hidden="true" />
+      <div className="results__bg" aria-hidden="true" data-parallax="0.14">
         <img
           {...imgProps('arena-bw', '100vw', 1200)}
           alt=""
@@ -20,7 +21,7 @@ export default function Results() {
           <span className="sec-label" data-reveal>
             <i>05</i> Sonuçlar
           </span>
-          <h2 id="results-title" className="results__title" data-reveal>
+          <h2 id="results-title" className="results__title" data-reveal data-kinetic>
             Skor <em>tahtası</em>
           </h2>
         </header>

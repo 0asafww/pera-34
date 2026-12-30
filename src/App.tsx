@@ -16,8 +16,19 @@ import Honors from './components/Honors';
 import Contact from './components/Contact';
 import MenuOverlay from './components/MenuOverlay';
 import { ArticleModal, Lightbox } from './components/Overlays';
-import { GALLERY, SECTIONS } from './data';
+import {
+  FEATURED_NEWS,
+  FIXTURES,
+  GALLERY,
+  HONORS,
+  PLAYERS,
+  RESULTS,
+  SECTIONS,
+  SECONDARY_NEWS,
+} from './data';
 import type { NewsItem } from './data';
+import { validateAll, errorsOf } from './lib/validate';
+import { splitWords, unsplitWords } from './lib/split';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -31,11 +42,31 @@ export default function App() {
   const lenisRef = useRef<Lenis | null>(null);
   const siteRef = useRef<HTMLDivElement>(null);
 
+  const overlayOpen = menuOpen || lightboxIndex !== null || article !== null;
+
   const handleLoaded = useCallback(() => setLoading(false), []);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
   const closeLightbox = useCallback(() => setLightboxIndex(null), []);
   const closeArticle = useCallback(() => setArticle(null), []);
   const openArticle = useCallback((item: NewsItem) => setArticle(item), []);
+
+  // Development-time data guard: quarter sums, score/news consistency, fixture labels.
+  useEffect(() => {
+    if (!import.meta.env.DEV) return;
+    const issues = validateAll({
+      fixtures: FIXTURES,
+      results: RESULTS,
+      news: [FEATURED_NEWS, ...SECONDARY_NEWS],
+      players: PLAYERS,
+      honors: HONORS,
+    });
+    if (issues.length) {
+      const errors = errorsOf(issues);
+      console[errors.length ? 'error' : 'warn']('[PERA 34 veri doğrulama]', issues);
+    } else {
+      console.info('[PERA 34 veri doğrulama] Tüm maç, skor, haber ve kadro verileri tutarlı.');
+    }
+  }, []);
 
   const scrollToSection = useCallback((id: string) => {
     const lenis = lenisRef.current;
@@ -108,15 +139,16 @@ export default function App() {
   // Pause the page while the preloader or an overlay is open
   useEffect(() => {
     const lenis = lenisRef.current;
-    const overlayOpen = menuOpen || lightboxIndex !== null || article !== null;
     const locked = loading || overlayOpen;
 
     if (lenis) {
       if (locked) lenis.stop();
       else lenis.start();
     }
-    document.documentElement.classList.toggle('overlay-open', overlayOpen && !lenis);
-  }, [loading, menuOpen, lightboxIndex, article]);
+    document.documentElement.classList.toggle('overlay-open', locked && !lenis);
+    document.body.classList.toggle('is-locked', overlayOpen);
+    return () => document.body.classList.remove('is-locked');
+  }, [loading, overlayOpen]);
 
   // Let inner components (for example the mobile roster) request a smooth scroll
   useEffect(() => {
@@ -133,21 +165,26 @@ export default function App() {
       const target = document.querySelector<HTMLElement>(detail.target);
       if (!target) return;
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY + offset, behavior: reduce ? 'auto' : 'smooth' });
+      window.scrollTo({
+        top: target.getBoundingClientRect().top + window.scrollY + offset,
+        behavior: reduce ? 'auto' : 'smooth',
+      });
     };
 
     window.addEventListener('pera:scroll-to', onScrollRequest);
     return () => window.removeEventListener('pera:scroll-to', onScrollRequest);
   }, []);
 
-  // One-shot scroll reveals for editorial blocks outside pinned sections
+  // Scroll-driven art direction: reveals, scene wipes, image masks, kinetic type,
+  // parallax depth and the honours timeline. All inside one GSAP context.
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce) return;
 
+    const splitRoots: HTMLElement[] = [];
     const ctx = gsap.context(() => {
-      const items = gsap.utils.toArray<HTMLElement>('[data-reveal]');
-      items.forEach((item) => {
+      // 1. Simple editorial reveals for text blocks.
+      gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((item) => {
         gsap.fromTo(
           item,
           { y: 44, autoAlpha: 0 },
@@ -162,6 +199,119 @@ export default function App() {
         );
       });
 
+      // 2. Full-section scene wipes (clip-path curtains between chapters).
+      gsap.utils.toArray<HTMLElement>('[data-wipe]').forEach((wipe) => {
+        gsap.fromTo(
+          wipe,
+          { clipPath: 'inset(0% 0% 0% 0%)' },
+          {
+            clipPath: 'inset(0% 0% 100% 0%)',
+            ease: 'none',
+            scrollTrigger: {
+              trigger: wipe.parentElement,
+              start: 'top 98%',
+              end: 'top 42%',
+              scrub: 0.5,
+              invalidateOnRefresh: true,
+            },
+          },
+        );
+      });
+
+      // 3. Image masking: photos open like a shutter while the image settles.
+      gsap.utils.toArray<HTMLElement>('[data-mask]').forEach((mask) => {
+        gsap.fromTo(
+          mask,
+          { clipPath: 'inset(0% 0% 100% 0%)' },
+          {
+            clipPath: 'inset(0% 0% 0% 0%)',
+            duration: 1.15,
+            ease: 'power4.out',
+            scrollTrigger: { trigger: mask, start: 'top 86%', once: true },
+            onComplete: () => gsap.set(mask, { clearProps: 'clipPath' }),
+          },
+        );
+        const img = mask.querySelector('img');
+        if (img) {
+          gsap.fromTo(
+            img,
+            { scale: 1.2 },
+            {
+              scale: 1,
+              duration: 1.6,
+              ease: 'power3.out',
+              scrollTrigger: { trigger: mask, start: 'top 86%', once: true },
+              onComplete: () => gsap.set(img, { clearProps: 'transform' }),
+            },
+          );
+        }
+      });
+
+      // 4. Kinetic display typography: words rise into view once.
+      gsap.utils.toArray<HTMLElement>('[data-kinetic]').forEach((heading) => {
+        const inner = splitWords(heading);
+        splitRoots.push(heading);
+        if (!inner.length) return;
+        gsap.fromTo(
+          inner,
+          { yPercent: 118, rotate: 2 },
+          {
+            yPercent: 0,
+            rotate: 0,
+            duration: 0.95,
+            stagger: 0.045,
+            ease: 'power4.out',
+            scrollTrigger: { trigger: heading, start: 'top 88%', once: true },
+            onComplete: () => gsap.set(inner, { clearProps: 'transform' }),
+          },
+        );
+      });
+
+      // 5. Parallax depth layers.
+      gsap.utils.toArray<HTMLElement>('[data-parallax]').forEach((el) => {
+        const amount = Number(el.dataset.parallax || 0.08);
+        gsap.fromTo(
+          el,
+          { yPercent: amount * 100 },
+          {
+            yPercent: -amount * 100,
+            ease: 'none',
+            scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true },
+          },
+        );
+      });
+
+      // 6. Honours timeline: fill line follows scroll, years light up in order.
+      const timeline = document.querySelector<HTMLElement>('.honors__track');
+      if (timeline) {
+        const fill = timeline.querySelector<HTMLElement>('.honors__track-fill');
+        if (fill) {
+          gsap.fromTo(
+            fill,
+            { scaleY: 0 },
+            {
+              scaleY: 1,
+              ease: 'none',
+              scrollTrigger: { trigger: timeline, start: 'top 78%', end: 'bottom 72%', scrub: 0.4 },
+            },
+          );
+        }
+        gsap.utils.toArray<HTMLElement>('[data-year]').forEach((year) => {
+          gsap.fromTo(
+            year,
+            { autoAlpha: 0.18, x: -22 },
+            {
+              autoAlpha: 1,
+              x: 0,
+              duration: 0.6,
+              ease: 'power2.out',
+              scrollTrigger: { trigger: year, start: 'top 86%', once: true },
+            },
+          );
+        });
+      }
+
+      // 7. Reading progress on the side rail.
       ScrollTrigger.create({
         start: 0,
         end: 'max',
@@ -171,7 +321,10 @@ export default function App() {
       });
     }, siteRef);
 
-    return () => ctx.revert();
+    return () => {
+      ctx.revert();
+      splitRoots.forEach(unsplitWords);
+    };
   }, []);
 
   // Highlight the section that currently sits in the middle of the viewport
@@ -221,7 +374,7 @@ export default function App() {
       {loading && <Preloader onDone={handleLoaded} />}
       <Cursor />
 
-      <header className="topbar" aria-label="Site başlığı">
+      <header className="topbar" aria-label="Site başlığı" inert={overlayOpen || loading}>
         <button type="button" className="topbar__logo" onClick={scrollToTop} aria-label="PERA 34 — sayfa başına dön">
           <span className="topbar__mark">
             P<span>/</span>34
@@ -260,7 +413,7 @@ export default function App() {
         </span>
       </aside>
 
-      <main id="icerik">
+      <main id="icerik" inert={overlayOpen || loading}>
         <Hero ready={!loading} onExplore={scrollToSection} />
         <Story />
         <Roster />

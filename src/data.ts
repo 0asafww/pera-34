@@ -1,3 +1,7 @@
+import { makeFixture } from './lib/schedule';
+import type { Fixture, FixtureInput } from './lib/schedule';
+import { quarterTotals } from './lib/matches';
+
 export type ImageKey =
   | 'hero'
   | 'story-silhouette'
@@ -52,7 +56,10 @@ export const IMG_WIDTHS: Record<ImageKey, readonly number[]> = {
   'game-bright': [700, 1200],
 };
 
-export const imgUrl = (key: ImageKey, width: number) => `/images/${key}-${width}.webp`;
+/** Vite base path. Keeps assets working on sub-path hosts such as GitHub Pages. */
+export const BASE_URL = import.meta.env.BASE_URL || '/';
+
+export const imgUrl = (key: ImageKey, width: number) => `${BASE_URL}images/${key}-${width}.webp`;
 
 export const buildSrcSet = (key: ImageKey) =>
   IMG_WIDTHS[key].map((w) => `${imgUrl(key, w)} ${w}w`).join(', ');
@@ -68,6 +75,13 @@ export const imgProps = (key: ImageKey, sizes: string, srcWidth?: number) => {
   };
 };
 
+export const MEDIA = {
+  videoDesktop: { webm: `${BASE_URL}media/hero-loop.webm`, mp4: `${BASE_URL}media/hero-loop.mp4` },
+  videoMobile: { webm: `${BASE_URL}media/hero-loop-m.webm`, mp4: `${BASE_URL}media/hero-loop-m.mp4` },
+  posterDesktop: `${BASE_URL}media/hero-loop-poster.webp`,
+  posterMobile: `${BASE_URL}media/hero-loop-poster-m.webp`,
+};
+
 export type SectionDef = {
   id: string;
   no: string;
@@ -79,7 +93,7 @@ export type SectionDef = {
 export const SECTIONS: SectionDef[] = [
   { id: 'hikaye', no: '01', label: 'Hikâye', preview: 'story-silhouette', hint: '1968’den bugüne' },
   { id: 'takim', no: '02', label: 'Takım', preview: 'game-dunk', hint: 'Kadro 26/27' },
-  { id: 'krampon', no: '03', label: 'Krampon', preview: 'coach', hint: 'Bench ve fikirler' },
+  { id: 'bench', no: '03', label: 'Bench', preview: 'coach', hint: 'Teknik ekip ve fikirler' },
   { id: 'takvim', no: '04', label: 'Takvim', preview: 'arena-hoop', hint: 'Sıradaki maçlar' },
   { id: 'sonuclar', no: '05', label: 'Sonuçlar', preview: 'arena-bw', hint: 'Skor tahtası' },
   { id: 'haberler', no: '06', label: 'Haberler', preview: 'huddle-bench', hint: 'Saha dışı' },
@@ -101,6 +115,7 @@ export type Player = {
   reb: number;
   ast: number;
   note: string;
+  bio: string;
 };
 
 export const PLAYERS: Player[] = [
@@ -117,6 +132,7 @@ export const PLAYERS: Player[] = [
     reb: 3.1,
     ast: 6.7,
     note: 'Takımın motoru. Tempoyu o kurar, son topu o ister.',
+    bio: 'Beyoğlu’nun sokak sahalarından Haliç Arena’ya uzanan bir hikâye. Son iki sezondur takımın en çok süre alan oyuncusu; hızını değil, karar kalitesini konuşturuyor.',
   },
   {
     id: 'emre',
@@ -131,6 +147,7 @@ export const PLAYERS: Player[] = [
     reb: 7.2,
     ast: 2.4,
     note: 'Köşe üçlüğü ve sessiz ribaundlar. Maçın kirli işini yapar.',
+    bio: 'Beş sezondur aynı köşede bekliyor ve top ona geldiğinde salondaki herkes ayağa kalkıyor. Savunmada görev aldığı kanadı ligin en az sayı yiyen bölgesine çevirdi.',
   },
   {
     id: 'arda',
@@ -145,6 +162,7 @@ export const PLAYERS: Player[] = [
     reb: 9.6,
     ast: 1.3,
     note: 'Boyalı alanın sahibi. Her blok bir cümle gibi yankılanır.',
+    bio: 'Kariyerinin en olgun sezonunu geçiriyor. Ribaund kariyeri boyunca takımın bel kemiği oldu; bu yıl blok ortalamasını da iki katına çıkardı.',
   },
   {
     id: 'malik',
@@ -159,6 +177,7 @@ export const PLAYERS: Player[] = [
     reb: 6.4,
     ast: 2.9,
     note: 'Ritmi değiştiren adam. Kalabalık ayağa kalktığında top onun elinde.',
+    bio: 'Takımın skor yükünü sırtlayan ismi. Maçın son beş dakikasında topu istemekten çekinmiyor; bu sezon dört kez 25 sayı barajını geçti.',
   },
   {
     id: 'deniz',
@@ -173,6 +192,7 @@ export const PLAYERS: Player[] = [
     reb: 2.8,
     ast: 4.5,
     note: 'Altyapıdan gelen ilk saksağan. Cesur, hızlı, umursamaz.',
+    bio: 'Pera 34 altyapısından A takıma çıkan ilk oyuncu. Top çalma ortalamasında takım lideri; her top kaybından sonra ilk geri koşan da o oluyor.',
   },
   {
     id: 'luca',
@@ -187,6 +207,7 @@ export const PLAYERS: Player[] = [
     reb: 4.1,
     ast: 1.8,
     note: 'İki yönlü kanat. Rakibin en iyi adamına nefes aldırmaz.',
+    bio: 'Sezon başında takıma katıldı ve kısa sürede ilk beşe yerleşti. Uzun kolları hem şut sokuyor hem de rakibin en iyi dış oyuncusunu kapatıyor.',
   },
   {
     id: 'baran',
@@ -201,6 +222,7 @@ export const PLAYERS: Player[] = [
     reb: 8.3,
     ast: 1.1,
     note: 'İkinci beşin enerjisi. Her hücum ribaundu bir meydan okuma.',
+    bio: 'Bench’ten girer girmez oyunun fiziğini değiştiriyor. Hücum ribaundu yüzdesi ligin ilk üçünde; her meydan okumayı göğüsleyen oyuncu.',
   },
   {
     id: 'onur',
@@ -215,8 +237,11 @@ export const PLAYERS: Player[] = [
     reb: 2.2,
     ast: 3.6,
     note: 'Bench’in hocası. Oyuna girdiğinde hız değil, akıl getirir.',
+    bio: 'Kadronun en deneyimli ismi. Genç guard’lara antrenmanda da yardım ediyor; kritik hücumlarda topu sakinleştiren oyun kurucu.',
   },
 ];
+
+export const ROSTER_SIZE = PLAYERS.length;
 
 export type Staff = {
   role: string;
@@ -233,27 +258,11 @@ export const STAFF: Staff[] = [
   { role: 'Video Analisti', name: 'Can Ergin', note: 'Rakip raporu' },
 ];
 
-export type Fixture = {
-  id: string;
-  iso: string;
-  day: string;
-  month: string;
-  weekday: string;
-  time: string;
-  opponent: string;
-  home: boolean;
-  venue: string;
-  comp: string;
-};
-
-export const FIXTURES: Fixture[] = [
+/** Raw fixture rows. Day, month, weekday and time are derived from `iso` in Europe/Istanbul. */
+const FIXTURE_INPUTS: FixtureInput[] = [
   {
     id: 'f1',
     iso: '2027-01-03T19:00:00+03:00',
-    day: '03',
-    month: 'OCA',
-    weekday: 'PAZAR',
-    time: '19.00',
     opponent: 'Moda FK',
     home: true,
     venue: 'Haliç Arena',
@@ -262,10 +271,6 @@ export const FIXTURES: Fixture[] = [
   {
     id: 'f2',
     iso: '2027-01-09T20:30:00+03:00',
-    day: '09',
-    month: 'OCA',
-    weekday: 'CUMARTESİ',
-    time: '20.30',
     opponent: 'Galata United',
     home: false,
     venue: 'Galata Spor Salonu',
@@ -274,10 +279,6 @@ export const FIXTURES: Fixture[] = [
   {
     id: 'f3',
     iso: '2027-01-17T18:00:00+03:00',
-    day: '17',
-    month: 'OCA',
-    weekday: 'PAZAR',
-    time: '18.00',
     opponent: 'Boğaz SK',
     home: true,
     venue: 'Haliç Arena',
@@ -286,10 +287,6 @@ export const FIXTURES: Fixture[] = [
   {
     id: 'f4',
     iso: '2027-01-24T19:00:00+03:00',
-    day: '24',
-    month: 'OCA',
-    weekday: 'PAZAR',
-    time: '19.00',
     opponent: 'Kadıköy 34',
     home: false,
     venue: 'Kadıköy Spor Salonu',
@@ -298,10 +295,6 @@ export const FIXTURES: Fixture[] = [
   {
     id: 'f5',
     iso: '2027-01-31T19:30:00+03:00',
-    day: '31',
-    month: 'OCA',
-    weekday: 'PAZAR',
-    time: '19.30',
     opponent: 'Ankara Yıldız',
     home: true,
     venue: 'Haliç Arena',
@@ -310,10 +303,6 @@ export const FIXTURES: Fixture[] = [
   {
     id: 'f6',
     iso: '2027-02-07T20:00:00+03:00',
-    day: '07',
-    month: 'ŞUB',
-    weekday: 'PAZAR',
-    time: '20.00',
     opponent: 'İzmir Liman',
     home: false,
     venue: 'Liman Spor Salonu',
@@ -322,16 +311,14 @@ export const FIXTURES: Fixture[] = [
   {
     id: 'f7',
     iso: '2027-02-14T18:00:00+03:00',
-    day: '14',
-    month: 'ŞUB',
-    weekday: 'PAZAR',
-    time: '18.00',
     opponent: 'Bursa Zümrüt',
     home: true,
     venue: 'Haliç Arena',
     comp: 'Lig — 18. Hafta',
   },
 ];
+
+export const FIXTURES: Fixture[] = FIXTURE_INPUTS.map(makeFixture);
 
 export type MatchResult = {
   id: string;
@@ -356,7 +343,7 @@ export const RESULTS: MatchResult[] = [
     date: '21 Aralık 2026',
     venue: 'Haliç Arena',
     status: 'G',
-    note: 'Son çeyrekte 31 sayı. Malik Demir 28 sayı, 9 ribaund ile sahayı domine etti.',
+    note: 'Üçüncü çeyreği 70-67 önde kapattık; son çeyrekte 26 sayıyla maçı tuttuk. Malik Demir 28 sayı, 9 ribaund ile sahayı domine etti.',
     quarters: ['24-22', '19-25', '27-20', '26-24'],
   },
   {
@@ -405,6 +392,12 @@ export const RESULTS: MatchResult[] = [
   },
 ];
 
+// Derived from the quarter scores so the article can never contradict the scoreboard.
+const r1 = RESULTS[0];
+const r1Totals = quarterTotals(r1.quarters ?? []);
+const afterQ3 = r1Totals[2];
+const finalScore = `${r1.homeScore}-${r1.awayScore}`;
+
 export type NewsItem = {
   id: string;
   category: string;
@@ -415,21 +408,23 @@ export type NewsItem = {
   img: ImageKey;
   body: string[];
   quote?: string;
+  /** Links the article to a result so validators can cross-check every score in the text. */
+  resultId?: string;
 };
 
 export const FEATURED_NEWS: NewsItem = {
   id: 'n1',
-  category: 'Ropa',
+  category: 'Röportaj',
   date: '26 Aralık 2026',
   readTime: '4 dk',
   title: 'Molada 40 saniye: Bu takım nasıl geri döndü?',
-  excerpt:
-    'Galata United karşısında son çeyreğe 7 sayı geride giren Pera 34, moladan bambaşka bir takım olarak döndü. Bench’te konuşulan tek bir cümle vardı.',
+  excerpt: `Galata United karşısında üçüncü çeyreği ${afterQ3.cumHome}-${afterQ3.cumAway} önde kapatan Pera 34, son çeyreğe 0-9’luk seriyle başlayıp ${afterQ3.cumHome}-76 geriye düştü. Moladan bambaşka bir takım olarak döndü; bench’te konuşulan tek bir cümle vardı.`,
   img: 'huddle-bench',
+  resultId: r1.id,
   body: [
-    'Üçüncü çeyreğin son iki dakikası Haliç Arena için uzun geçti. Galata United, Malik Demir’i iki kişiyle kapatıyor, ribaundları topluyor ve her hücumda köşeden bir üçlük buluyordu. Skor 68-75’ti. Tribün susmuştu.',
+    `Üçüncü çeyreğin son iki dakikası Haliç Arena için uzun geçti. Galata United, Malik Demir’i iki kişiyle kapatıyor, ribaundları topluyor ve her hücumda köşeden bir üçlük buluyordu. Yine de üçüncü çeyreğin sonunda skor ${afterQ3.cumHome}-${afterQ3.cumAway} bizim lehimizeydi. Tribün ayaktaydı.`,
     'Cemal Erdem oyuncularını bench etrafında topladığında kırk saniye kalmıştı. Tanıdığımız o uzun taktik konuşmalarından biri olmadı bu. “Onlara ne yapmaları gerektiğini anlatmadım” diyor Erdem, “çünkü biliyorlardı. Onlara kim olduklarını hatırlattım.”',
-    'Dördüncü çeyreğin ilk beş dakikasında Pera 34, 17-4’lük bir seri yakaladı. Deniz Arslan iki top çaldı, Baran Yıldız üç hücum ribaundu aldı ve Emre Kılıç köşeden iki kez isabet buldu. Son 40 saniyede top Malik Demir’in elindeydi. Skor 96-91.',
+    `Dördüncü çeyreğin ilk iki dakikasında Galata United 9-0’lık bir seri yakaladı; skor ${afterQ3.cumHome}-76 oldu. Sonrasında Pera 34, 17-4’lük bir seriyle maça geri döndü. Deniz Arslan iki top çaldı, Baran Yıldız üç hücum ribaundu aldı ve Emre Kılıç köşeden iki kez isabet buldu. Son 40 saniyede top Malik Demir’in elindeydi. Skor ${finalScore}.`,
     'Bu galibiyet lig tablosunda iki puanlık bir fark değil sadece. Haliç Arena’da ilk kez bu kadar genç bir beşle oynayan takım, ilk kez gerçekten kendi hikâyesini yazdı. Pera 34, gelecek hafta Moda FK’yı ağırlayacak.',
   ],
   quote:
@@ -449,7 +444,7 @@ export const SECONDARY_NEWS: NewsItem[] = [
     body: [
       'Pera 34’ün sekiz yıldır sürdürdüğü Sokaktan Salona programı bu yaz beş mahalleye yayıldı. Cihangir, Kasımpaşa, Hasköy, Dolapdere ve Karaköy’deki açık sahalarda başlayan çalışmalar, üç haftanın sonunda Haliç Arena’da sona erdi.',
       'Programa katılan 240 çocuğun 96’sı ilk kez kapalı bir salonda maç yaptı. Antrenörler sadece şut ve top sürme değil, ısınma, beslenme ve takım arkadaşını dinleme üzerine de oturumlar düzenledi.',
-      'Kulüp, önümüzdeki sezon programı tüm Beyoğlu’na yaymayı ve 400 çocuğa ulaşmayı hedefliyor. Başvurular Mart ayında kulübün iletişim kanallarından duyurulacak.',
+      'Kulüp, önümüzdeki sezon programı tüm Beyoğlu’na yaymayı ve 400 çocuğa ulaşmayı hedefliyor. Başvurular Mart ayında kulübün resmi kanallarından duyurulacak.',
     ],
   },
   {
@@ -464,7 +459,7 @@ export const SECONDARY_NEWS: NewsItem[] = [
     body: [
       'Pera 34, Ocak ve Şubat aylarındaki dört iç saha maçını kapsayan kış bileti paketini satışa sundu. Paket sahipleri Haliç Arena’nın alt tribününde sabit koltuk ve maç öncesi ısınma turuna katılım hakkı kazanıyor.',
       'Tek maçlık biletler maç gününden yedi gün önce satışa çıkacak. Öğrenci ve 12 yaş altı izleyiciler için indirimli kontenjan her maçta 300 kişiyle sınırlı.',
-      'Bilet talepleri için bilet@pera34.example adresine yazabilir veya Haliç Arena gişesine maç günleri 16.00-20.00 arasında uğrayabilirsiniz.',
+      'Bilet talepleri için kulübün resmi bilet kanalı ya da Haliç Arena gişesi kullanılabilir. Bu site bir tasarım konsepti olduğu için çevrimiçi bilet satışı henüz bağlı değildir.',
     ],
   },
 ];
@@ -480,6 +475,8 @@ export type GalleryItem = {
   title: string;
   meta: string;
   alt: string;
+  photographer: string;
+  source: string;
 };
 
 export const GALLERY: GalleryItem[] = [
@@ -488,36 +485,48 @@ export const GALLERY: GalleryItem[] = [
     title: 'Sessizlik',
     meta: 'Haliç Arena — ısınmadan on dakika önce',
     alt: 'Karanlık salonda tek başına parlayan basketbol çemberi',
+    photographer: 'Taylor Smith',
+    source: 'https://unsplash.com/photos/basketball-ring-nYg4BDP86Aw',
   },
   {
     key: 'game-bright',
     title: 'Yükseliş',
     meta: 'Pera 34 — Galata United, 4. çeyrek',
     alt: 'Pota altında yükselip topu çembere bırakan basketbolcu',
+    photographer: 'Peter Zhan',
+    source: 'https://unsplash.com/photos/a-basketball-player-dunks-the-ball-during-a-game-EmbNGWBjE1s',
   },
   {
     key: 'hands-ball',
     title: 'Denge',
     meta: 'Antrenman — top hakimiyeti',
     alt: 'Topu iki eliyle havada tutan oyuncunun yakın plan karesi',
+    photographer: 'Abhay siby Mathew',
+    source: 'https://unsplash.com/photos/a-person-holding-a-basketball-up-in-the-air-HCi8OFNa_F8',
   },
   {
     key: 'huddle',
     title: 'Beş kişi, tek nefes',
     meta: 'Haliç Arena — maç öncesi halka',
     alt: 'Işık huzmesi altında bir araya gelen takım',
+    photographer: 'Lesli Whitecotton',
+    source: 'https://unsplash.com/photos/a-group-of-young-men-standing-on-top-of-a-basketball-court-lhTF57zrDRs',
   },
   {
     key: 'fans',
     title: 'Altıncı adam',
     meta: 'Kuzey Tribünü — 21 Aralık 2026',
     alt: 'Maç sırasında tribünde ayağa kalkan taraftarlar',
+    photographer: 'Gurdaas Malik',
+    source: 'https://unsplash.com/photos/basketball-fans-cheer-from-the-bleachers-at-a-game-MgJI2YTd24c',
   },
   {
     key: 'arena-night',
     title: 'Gece vardiyası',
     meta: 'Haliç Arena — 19.03',
     alt: 'Işıkları yanan kalabalık basketbol salonu',
+    photographer: 'Tom Macret',
+    source: 'https://unsplash.com/photos/basketball-game-in-a-crowded-arena-at-night-stadium-9o4n4pI8kR8',
   },
 ];
 
@@ -527,6 +536,7 @@ export type Honor = {
   years: string;
 };
 
+/** Demo honour data. Fictional, shown with a clear demo label in the UI. */
 export const HONORS: Honor[] = [
   { count: '05', title: 'Türkiye Ligi Şampiyonluğu', years: '1979 · 1987 · 1994 · 2008 · 2024' },
   { count: '06', title: 'Türkiye Kupası', years: '1982 · 1990 · 1997 · 2011 · 2018 · 2025' },
@@ -536,6 +546,13 @@ export const HONORS: Honor[] = [
   { count: '03', title: 'Gençlik Ligi Şampiyonluğu', years: '2021 · 2024 · 2025' },
 ];
 
+export const HONOR_TOTAL = HONORS.reduce((sum, honor) => sum + Number(honor.count), 0);
+
+/** All championship years, oldest first, for the scroll timeline. */
+export const HONOR_YEARS = HONORS.flatMap((honor) =>
+  honor.years.split('·').map((year) => ({ year: year.trim(), title: honor.title })),
+).sort((a, b) => Number(a.year) - Number(b.year));
+
 export const HERO_TICKER = [
   'PERA 34',
   'GECE VARDİYASI',
@@ -543,4 +560,10 @@ export const HERO_TICKER = [
   'HALİÇ ARENA',
   'BEYOĞLU / İSTANBUL',
   'SEZON 26/27',
+];
+
+export const ACADEMY_GROUPS = [
+  { age: '06—09', name: 'Minik Saksağanlar', note: 'Oyun temelli top hakimiyeti, koordinasyon ve takım oyunu.' },
+  { age: '10—13', name: 'Gelişim Grubu', note: 'Şut tekniği, ayak işleri ve temel savunma alışkanlıkları.' },
+  { age: '14—18', name: 'Altyapı Takımı', note: 'Haftada beş antrenman, lig maçları ve bireysel gelişim planı.' },
 ];

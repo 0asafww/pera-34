@@ -10,8 +10,9 @@
       content="Pera 34 Basketbol Kulübü: 1968'den beri Beyoğlu'nun ışıkları altında oynayan takım. Kadro, maç takvimi, sonuçlar, haberler ve Haliç Arena."
     />
     <meta name="author" content="Pera Basketbol Kulübü" />
-    <meta name="robots" content="index,follow" />
-    <link rel="canonical" href="https://pera34.example/" />
+    <meta name="robots" content="__ROBOTS__" />
+    __CANONICAL_TAG__
+    __DEMO_META__
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="tr_TR" />
@@ -21,50 +22,18 @@
       property="og:description"
       content="Bir mahalle takımı. Bir şehrin gecesi. 1968'den beri siyah formayla, Haliç Arena'da."
     />
-    <meta property="og:url" content="https://pera34.example/" />
-    <meta property="og:image" content="https://pera34.example/images/hero-1600.webp" />
+    __OG_TAGS__
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="PERA 34 — Gece Vardiyası" />
     <meta
       name="twitter:description"
       content="Bir mahalle takımı. Bir şehrin gecesi. 1968'den beri siyah formayla, Haliç Arena'da."
     />
-    <meta name="twitter:image" content="https://pera34.example/images/hero-1600.webp" />
 
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link
-      rel="preload"
-      as="image"
-      href="/images/hero-1600.webp"
-      imagesrcset="/images/hero-960.webp 960w, /images/hero-1600.webp 1600w, /images/hero-2400.webp 2400w"
-      imagesizes="100vw"
-      fetchpriority="high"
-    />
+    <link rel="icon" type="image/svg+xml" href="__BASE__favicon.svg" />
+    __HERO_PRELOAD__
 
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "SportsClub",
-        "name": "Pera Basketbol Kulübü",
-        "alternateName": "PERA 34",
-        "sport": "Basketball",
-        "foundingDate": "1968",
-        "slogan": "Gece Vardiyası",
-        "email": "bilet@pera34.example",
-        "telephone": "+90 212 000 34 34",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Haliç Arena, Beyoğlu",
-          "addressLocality": "İstanbul",
-          "addressCountry": "TR"
-        },
-        "homeLocation": {
-          "@type": "StadiumOrArena",
-          "name": "Haliç Arena",
-          "capacity": 5400
-        }
-      }
-    </script>
+    __JSONLD__
   </head>
   <body>
     <div id="root"></div>
@@ -73,7 +42,8 @@
         <h1>PERA 34 — Gece Vardiyası</h1>
         <p>
           Bu site sinematik etkileşimler için JavaScript kullanır. İçeriğe ulaşmak için lütfen
-          JavaScript'i etkinleştirin: bilet@pera34.example · Haliç Arena, Beyoğlu / İstanbul.
+          JavaScript'i etkinleştirin. Pera 34 kurgusal bir tasarım konseptidir; Haliç Arena,
+          Beyoğlu / İstanbul.
         </p>
       </div>
     </noscript>
